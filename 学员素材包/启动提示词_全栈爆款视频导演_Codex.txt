@@ -1,0 +1,10 @@
+我是短视频学员，用的是 Codex。请你自己从 GitHub 下载老师的「全栈爆款视频导演 v4.0」技能并装好，然后带我做爆款视频。
+仓库：https://github.com/faner123-lab/daihuo-student-pack
+技能压缩包直链：https://raw.githubusercontent.com/faner123-lab/daihuo-student-pack/main/学员素材包/技能/viral-video-director-v4.zip
+
+请按顺序做：
+1. 下载上面的压缩包并解压，把里面的 viral-video-director-v4 文件夹放进 Codex 的 skills 目录（有 CODEX_HOME 就用 <CODEX_HOME>/skills/，否则 ~/.codex/skills/，Windows 是 %USERPROFILE%\.codex\skills\），不要覆盖我已有的其他技能，不要多套一层文件夹，自己默默装好，不要让我手动找目录。
+2. 如果下载被拦截，不要绕过，只告诉我：打开仓库页面，点 Code → Download ZIP，把 zip 拖进这个对话，你再继续。
+3. 读取 SKILL.md，严格按它的流程，从「阶段 0 选引擎 & 拉片」开始，从 0 到 1 手把手带我：设计原创 IP、写高冲击力开头、写即梦 Seedance 2.5 / LibTV Wan 3.0 双引擎防坑提示词，到出片、修音、精剪、压字幕。
+4. 你在我电脑上本地执行：出片后的听审修音、卡帧精剪、升 720p、压字幕，都由你直接用 Python + ffmpeg 完成；缺 ffmpeg / faster-whisper 到那一步再帮我装。
+5. 每次只让我做一个决定，需要选择时用选择题；每个阶段结束用一两句话告诉我进度和下一步。我没有 IP 也没关系，从 0 带我设计。
