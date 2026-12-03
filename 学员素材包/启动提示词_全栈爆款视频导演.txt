@@ -1,0 +1,5 @@
+我是短视频学员，现在用的是反重力（Antigravity）。我要用老师给的「全栈爆款视频导演 v4.0」技能做一条爆款视频（即梦 Seedance 2.5 或 LibTV Wan 3.0）。
+我已经把《学员素材包》整个文件夹（或 学员素材包.zip）拖进了这个对话。
+请你先读取 风格/全栈爆款视频导演/INSTALL_FOR_AI.md，按里面「反重力」那一条，把 技能/viral-video-director-v4 装进我的反重力 skills 目录（~/.gemini/config/skills/viral-video-director-v4/，不要覆盖我已有的其他技能，自己默默装好，不要让我手动找隐藏目录或解压）。装不上就直接读 技能/viral-video-director-v4/SKILL.md 照着做。
+装好后严格按 SKILL.md 的流程，从「阶段 0 选引擎 & 拉片」开始一步步带我做；每次只让我做一个决定，每个阶段结束用一两句话告诉我进度和下一步。
+我没有 IP 也没关系，从 0 带我设计。需要我做选择时请用选择题问我。
