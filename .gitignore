@@ -1,0 +1,9 @@
+# 严禁上传任何本地密钥配置文件或临时产物
+豆包配音配置.txt
+**/豆包配音配置.txt
+密钥.txt
+**/密钥.txt
+_tts_test.mp3
+__pycache__/
+*.pyc
+.DS_Store
