@@ -110,7 +110,7 @@ raw = os.path.join(OUT, "mix_raw.wav"); wavfile.write(raw, SR, (np.clip(mix, -1,
 
 # ---- 响度：两遍 loudnorm 到 -14 LUFS，再限幅 ----
 r = subprocess.run(["ffmpeg", "-nostdin", "-i", raw, "-af", "loudnorm=I=-14:TP=-1.5:LRA=11:print_format=json", "-f", "null", "-"],
-                   capture_output=True, text=True).stderr
+                   capture_output=True, text=True, encoding="utf-8", errors="replace").stderr
 j = json.loads(r[r.rindex("{"):r.rindex("}") + 1])
 ln = os.path.join(OUT, "audio_ln.wav"); au = os.path.join(OUT, "audio.wav")
 subprocess.run(["ffmpeg", "-nostdin", "-v", "error", "-y", "-i", raw, "-af",

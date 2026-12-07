@@ -38,7 +38,7 @@ def est_len(t):  # 没有配音时按字数估算：约每秒 5.6 字
 
 if DUR_FILE:
     d = {}
-    for l in open(os.path.join(WORK, DUR_FILE) if not os.path.isabs(DUR_FILE) else DUR_FILE):
+    for l in open(os.path.join(WORK, DUR_FILE) if not os.path.isabs(DUR_FILE) else DUR_FILE, encoding="utf-8"):
         if l.strip():
             k, v = l.split(); d[int(k)] = float(v)
     durs = [d[i + 1] for i in range(N)]

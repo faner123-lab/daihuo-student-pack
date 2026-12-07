@@ -28,7 +28,7 @@ COLX = 1450          # 右侧标签列的左边界
 def est_len(t): return len(re.sub(r"[，。、！？：；,.!?:;]", "", t)) / 7.0 + 0.1
 if DUR_FILE:
     d = {}
-    for l in open(DUR_FILE if os.path.isabs(DUR_FILE) else os.path.join(WORK, DUR_FILE)):
+    for l in open(DUR_FILE if os.path.isabs(DUR_FILE) else os.path.join(WORK, DUR_FILE), encoding="utf-8"):
         if l.strip(): k, v = l.split(); d[int(k)] = float(v)
     durs = [d[i + 1] for i in range(N)]
 else:
@@ -41,11 +41,18 @@ def win(k):
     b = END if k == N - 1 else ls[k + 1] - 0.08
     return a, b
 
+_SEGS_PATH = os.path.join(WORK, "vo", "segs.json")
+_SEGS = json.load(open(_SEGS_PATH, encoding="utf-8")) if os.path.isfile(_SEGS_PATH) else {}
 def clauses(text):                    # 按 ，。！？：、； 切子句，每个子句一行字幕
     parts = [p for p in re.findall(r"[^，。！？：、；]+[，。！？：、；]?", text) if p.strip()]
     return [re.sub(r"[，。！？：、；]$", "", p) for p in parts] or [text]
-def clause_times(k):                  # 子句起止：按字数比例分配该句时长（有真实时间码时可替换这里）
-    cl = clauses(LINES[k]); w = np.array([max(1, len(c)) for c in cl], float); w /= w.sum()
+def clause_times(k):                  # 子句起止：优先读取 doubao_tts 生成的 vo/segs.json，否则按字数比例分配
+    cl = clauses(LINES[k])
+    items = _SEGS.get(str(k + 1))
+    if items and len(items) == len(cl) and items[-1].get("end", 0) > 0:
+        scale = durs[k] / float(items[-1]["end"])
+        return cl, [(ls[k] + it["start"] * scale, ls[k] + it["end"] * scale) for it in items]
+    w = np.array([max(1, len(c)) for c in cl], float); w /= w.sum()
     edges = np.concatenate([[0], np.cumsum(w)]) * durs[k] + ls[k]
     return cl, list(zip(edges[:-1], edges[1:]))
 
@@ -177,10 +184,11 @@ def render(s, enc, is_last):
         if s["nextenter"] in ("zoom",) and rem < 0.1: fr = zoomc(fr, 1.0 + 0.1 * (1 - rem / 0.1))
         fr = fr.convert("RGBA")
         draw_top(fr, gt, s); draw_memory(fr, s); draw_labels(fr, lt, s); draw_inset(fr, lt, s, (xy, sc, src), src)
-        if s.get("title") and lt < 2.0:                                                                    # 钩子标题：滑入、停留、淡出
-            im = cached(("ttl", s["title"]), lambda: FX.stroke_text(s["title"], 92, FX.YELLOW, 12))
+        if s.get("title") and lt < 2.0:                                                                    # 钩子标题：滑入、停留、淡出（若有左上难度条则自动下移避让）
+            im = cached(("ttl", s["title"]), lambda: FX.stroke_text(s["title"], 92 if len(s["title"]) <= 11 else 76, FX.YELLOW, 12))
             k = FX.eo(lt / 0.35); al = min(1, (2.0 - lt) / 0.3)
-            FX.paste_c(fr, im, 730, 170 - 40 * (1 - k), 1.0, k * al)
+            ty = 238 if s.get("level") is not None else 170
+            FX.paste_c(fr, im, 730, ty - 40 * (1 - k), 1.0, k * al)
         sub = sub_img(s["cl"][ci]); fr.paste(sub, (int(W / 2 - sub.width / 2), 905), sub)                     # 字幕一次一行，固定在底部
         enc.stdin.write(fr.convert("RGB").tobytes())
 

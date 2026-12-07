@@ -5,8 +5,14 @@ import numpy as np
 from PIL import Image, ImageDraw, ImageFont, ImageFilter, ImageEnhance
 
 W, H, FPS = 1280, 720, 30
-FONT = os.environ.get("FONT_PATH", "/usr/share/fonts/opentype/noto/NotoSansCJK-Black.ttc")  # 换机器时用环境变量 FONT_PATH 指向中文粗体字体
-FIDX = 2  # SC
+_FONT_CANDS = [
+    "/usr/share/fonts/opentype/noto/NotoSansCJK-Black.ttc",
+    "/usr/share/fonts/opentype/noto/NotoSansCJK-Bold.ttc",
+    "C:/Windows/Fonts/msyhbd.ttc",
+    "C:/Windows/Fonts/msyh.ttc",
+    "/System/Library/Fonts/PingFang.ttc",
+]
+FONT = os.environ.get("FONT_PATH") or next((c for c in _FONT_CANDS if os.path.exists(c)), _FONT_CANDS[0])
 
 # 颜色方案（上→下渐变）
 GRAD = {
@@ -18,7 +24,12 @@ GRAD = {
 }
 
 def font(sz):
-    return ImageFont.truetype(FONT, sz, index=FIDX)
+    for idx in (2, 0):
+        try:
+            return ImageFont.truetype(FONT, sz, index=idx)
+        except Exception:
+            continue
+    return ImageFont.truetype(FONT, sz)
 
 def gradient(w, h, c1, c2):
     t = np.linspace(0, 1, h)[:, None]

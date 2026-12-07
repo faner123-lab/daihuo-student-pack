@@ -1,0 +1,10 @@
+我是短视频课程的学员，要用老师开源的「学员素材包」做视频（我用的是 反重力 Antigravity，也兼容 Claude / Codex）。
+
+仓库地址：https://github.com/faner123-lab/daihuo-student-pack
+最新版下载页：https://github.com/faner123-lab/daihuo-student-pack/releases/latest
+
+请按下面顺序自己帮我办好，不要让我手动找隐藏目录：
+
+1. 如果我电脑上还没有装好这套素材包和技能，请自己把仓库下载到本机（优先 git clone，没装 git 就下载最新版压缩包解压），并运行里面的安装脚本（Windows 用 install.ps1，Mac/Linux 用 install.sh），把素材包放到 ~/学员素材包，同时把全部技能装进反重力 skills 目录（~/.gemini/config/skills/，免重启当场生效，同时兼容 Claude/Codex）。
+2. 如果当前网络访问 GitHub 被拦截，不要尝试绕过，只用一句话告诉我：在浏览器打开上面仓库点 Code → Download ZIP，直接把下载的压缩包（或解压后的文件夹）拖进这个对话即可。
+3. 装好后读取 学员素材包/技能/daihuo-studio-launcher/SKILL.md，直接弹出选择题卡片让我点选这次要做的视频风格；我选定后，立刻读取对应风格的 SKILL.md，在本机跑完环境与渲染自检、检查我的本地豆包配音配置（只调 脚本/doubao_tts.py --check，绝不读取或打印密钥），并从「第 0 步 开工检查」开始手把手带我做。遇到「【停】」的地方一定等我确认。

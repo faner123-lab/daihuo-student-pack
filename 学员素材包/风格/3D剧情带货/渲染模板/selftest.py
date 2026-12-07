@@ -28,14 +28,14 @@ def one(example):
         for i, line in enumerate(cfg["lines"]):    # 假配音：不同长度的正弦音
             d = round(0.4 + 0.1 * len(line), 2); dur.append(d)
             run(["ffmpeg", "-nostdin", "-v", "error", "-y", "-f", "lavfi", "-i", f"sine=f={200+i*20}:d={d}", "-ar", "48000", "-ac", "1", f"{tmp}/vo/{i+1:02d}.wav"])
-        open(tmp + "/vo/dur.txt", "w").write("\n".join(f"{i+1} {d}" for i, d in enumerate(dur)))
+        open(tmp + "/vo/dur.txt", "w", encoding="utf-8").write("\n".join(f"{i+1} {d}" for i, d in enumerate(dur)))
         run(["ffmpeg", "-nostdin", "-v", "error", "-y", "-f", "lavfi", "-i", "sine=f=110:d=45", "-ar", "44100", tmp + "/bgm/bgm.mp3"])
         json.dump(cfg, open(tmp + "/project.json", "w", encoding="utf-8"), ensure_ascii=False)
         env = dict(os.environ, PACK=PACK)
         subprocess.run([sys.executable, os.path.join(HERE, "render.py"), tmp, "--dur", "vo/dur.txt"], check=True, env=env)
         subprocess.run([sys.executable, os.path.join(HERE, "mix.py"), tmp, "selftest.mp4"], check=True, env=env)
         out = tmp + "/out/selftest.mp4"
-        info = subprocess.run(["ffprobe", "-v", "error", "-show_entries", "stream=codec_name,width,height", "-of", "csv=p=0", out], capture_output=True, text=True).stdout
+        info = subprocess.run(["ffprobe", "-v", "error", "-show_entries", "stream=codec_name,width,height", "-of", "csv=p=0", out], capture_output=True, text=True, encoding="utf-8", errors="replace").stdout
         print(f"\n[{example}] 通过，成片信息：", info.replace("\n", " | "))
         if os.environ.get("KEEP"): shutil.copy(out, os.path.join(os.environ["KEEP"], example.replace(".json", ".mp4")))
     finally:

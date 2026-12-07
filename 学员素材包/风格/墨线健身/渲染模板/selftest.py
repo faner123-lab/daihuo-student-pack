@@ -30,7 +30,7 @@ def tone(path, dur, f0):
     wavfile.write(path, sr, (x * 32767).astype(np.int16))
 
 def run(cmd, **kw):
-    r = subprocess.run(cmd, capture_output=True, text=True, **kw)
+    r = subprocess.run(cmd, capture_output=True, text=True, encoding="utf-8", errors="replace", **kw)
     if r.returncode != 0: sys.exit("运行失败：%s\n%s\n%s" % (" ".join(cmd), r.stdout[-800:], r.stderr[-1500:]))
     return r
 
@@ -42,7 +42,7 @@ try:
     cfg = json.load(open(os.path.join(work, "project.json"), encoding="utf-8")); dur_lines = []
     for i, l in enumerate(cfg["lines"]):
         d = len(re.sub(r"[，。、！？：；]", "", l)) / 7.0 + 0.1; tone(os.path.join(work, "vo", "%02d.wav" % (i + 1)), d, 180 + 25 * i); dur_lines.append("%d %.3f" % (i + 1, d))
-    open(os.path.join(work, "vo", "dur.txt"), "w").write("\n".join(dur_lines))
+    open(os.path.join(work, "vo", "dur.txt"), "w", encoding="utf-8").write("\n".join(dur_lines))
     sr = 48000; t = np.arange(sr * 40) / sr; bgm = 0.5 * np.sin(2 * math.pi * 110 * t) * (0.7 + 0.3 * np.sin(2 * math.pi * 2 * t))
     wavfile.write(os.path.join(work, "bgm", "bgm.wav"), sr, (bgm * 32767).astype(np.int16))
     cfg["bgm"] = {"file": "bgm/bgm.wav"}; json.dump(cfg, open(os.path.join(work, "project.json"), "w", encoding="utf-8"), ensure_ascii=False)
